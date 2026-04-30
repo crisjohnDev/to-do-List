@@ -1,0 +1,15 @@
+<table>
+    <thead>
+        <th>name</th>
+    </thead>
+    <tbody>
+        {% for task in tasks %}
+        <td>{{ task.name }}</td>
+        <td>
+            <a href="{% url 'edit' task.id %}">Edit</a>
+            <a href="{% url 'delete' task.id %}">Delete</a>
+        </td>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'add' %}">Add</a>
